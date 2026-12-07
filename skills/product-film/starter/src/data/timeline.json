@@ -1,0 +1,32 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "duration": 13.1,
+  "bpm": 120,
+  "firstBeat": 0,
+  "T": {
+    "open": 0.0,
+    "hook": 0.3,
+    "line2": 3.2,
+    "drop": 5.9,
+    "claim": 8.0,
+    "lockup": 10.5,
+    "end": 13.1
+  },
+  "mixFile": null,
+  "music": null,
+  "events": [],
+  "duck": {
+    "db": -10,
+    "attack": 0.06,
+    "release": 0.3
+  },
+  "voiceRms": -15,
+  "loudness": {
+    "I": -14,
+    "TP": -1.5,
+    "LRA": 11
+  },
+  "_holds": "Every line holds at least 1.5 s after its last word is fully in: hook in by 1.33, out from 2.84; line 2 in by 4.23, out from 5.78; name in by 6.22, out from 7.75; claim in by 8.75, out from 10.25; URL in by 11.55, film ends 13.1. Re-check these when you change a time or a line."
+}

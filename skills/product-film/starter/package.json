@@ -1,0 +1,26 @@
+{
+  "name": "product-film-starter",
+  "version": "1.0.0",
+  "description": "A 13 second starter film: one clock, words that land as they are said, a drop with flash, shake and motion blur, an end card.",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Film out/film.mp4 --muted --crf=14",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.529",
+    "@remotion/fonts": "4.0.529",
+    "@remotion/motion-blur": "4.0.529",
+    "@remotion/noise": "4.0.529",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.529"
+  },
+  "devDependencies": {
+    "@remotion/bundler": "4.0.529",
+    "@remotion/renderer": "4.0.529",
+    "@types/react": "19.2.7",
+    "typescript": "5.9.3"
+  }
+}

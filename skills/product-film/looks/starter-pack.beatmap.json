@@ -1,0 +1,92 @@
+{
+  "source": "LORE x Unfair.so, \"reinventing the launch film meta\" (30 s launch film posted on X)",
+  "measured_with": "video-core study.py, beatgrid.py, onsets.py and band energies on a 3840x2160, 24 fps copy",
+  "note": "Numbers only. The film itself, its frames and its pictures belong to their owners and are not included.",
+  "duration_s": 30.19,
+  "fps": 24,
+  "cuts_s": [0.62, 0.67, 2.42, 2.54, 2.67, 4.5, 4.88, 5.04, 5.21, 5.38, 5.54, 5.88, 5.92, 6.62, 6.67, 7.08, 8.46, 8.92, 9.04, 9.25, 10.5, 12.58, 12.62, 13.79, 14.08, 14.62, 15.67, 16.71, 17.12, 17.75, 17.88, 20.21, 20.58, 21.25, 21.62, 21.83, 22.08, 22.21, 22.46, 22.54, 22.62, 22.71, 22.75, 22.79, 23.38, 23.92, 24.25, 24.42, 24.96, 27.04],
+  "shots": {
+    "count": 51,
+    "shortest_s": 0.04,
+    "median_s": 0.33,
+    "longest_s": 3.14
+  },
+  "loudness_per_second_lufs": [-15.4, -11.6, -12.3, -21.2, -20.1, -19.9, -19.1, -13.9, -12.3, -13.5, -16.5, -19.1, -14.5, -15.1, -7.5, -7.1, -12.2, -7.9, -7.8, -7.7, -8.1, -7.2, -7.1, -8.1, -7.1, -8.1, -8.0, -7.2, -7.9, -9.8, -15.8],
+  "master": {
+    "integrated_lufs": -8.5,
+    "lra_lu": 10.0
+  },
+  "drop": {
+    "t": 13.81,
+    "rise_db": 11.3,
+    "at": "the first famous name of the list"
+  },
+  "secondary_hits_s": [8.22, 12.58, 17.27],
+  "music": {
+    "vocals": false,
+    "bpm_after_drop": 144.7,
+    "feel": "hard hip-hop or breakbeat: syncopated kicks, claps on 2 and 4, heavy sub, a pitched lead",
+    "key": "F# minor (approx.)",
+    "low_end_share": 0.52,
+    "stops": [
+      {
+        "t": 17.0,
+        "what": "a one-beat break before a punchline"
+      },
+      {
+        "t": 27.04,
+        "what": "a low-pass tail under the end card"
+      }
+    ]
+  },
+  "beats": [
+    {
+      "t": 0.0,
+      "role": "an icon everyone knows, 0.6 s"
+    },
+    {
+      "t": 0.62,
+      "role": "an iris into a glowing prompt field"
+    },
+    {
+      "t": 0.67,
+      "role": "the prompt types the premise, about one letter per 1.5 frames, the camera pulls back"
+    },
+    {
+      "t": 1.83,
+      "role": "the words break apart under a light sweep"
+    },
+    {
+      "t": 2.54,
+      "role": "the question, typed in two staggered lines over a famous image"
+    },
+    {
+      "t": 4.0,
+      "role": "a light grows into a white flash"
+    },
+    {
+      "t": 4.46,
+      "role": "the one-word answer, huge, over a strobe of pictures (a new one every 1 to 2 frames)"
+    },
+    {
+      "t": 5.92,
+      "role": "the answer alone on black, the only stillness"
+    },
+    {
+      "t": 6.62,
+      "role": "the list starts: one item per beat, each a picture and its deadpan name"
+    },
+    {
+      "t": 13.79,
+      "role": "the drop: the list goes on at full speed, the most famous items last"
+    },
+    {
+      "t": 24.96,
+      "role": "the lockup assembles from scattered letters"
+    },
+    {
+      "t": 27.04,
+      "role": "the line on black, small, held 3 s over the tail"
+    }
+  ]
+}

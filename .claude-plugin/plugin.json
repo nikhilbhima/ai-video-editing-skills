@@ -1,0 +1,13 @@
+{
+  "name": "ai-video-editing",
+  "version": "0.1.0",
+  "description": "Video skills for your AI agent: talk clips, paper collage, product films, match cuts, screen demos and event recaps, with music, sound and a check of every frame.",
+  "author": {
+    "name": "Nikhil Bhima",
+    "url": "https://github.com/nikhilbhima"
+  },
+  "homepage": "https://github.com/nikhilbhima/ai-video-editing-skills",
+  "repository": "https://github.com/nikhilbhima/ai-video-editing-skills",
+  "license": "MIT",
+  "keywords": ["video", "video-editing", "agent-skills", "motion-graphics", "remotion", "ffmpeg", "clipping", "collage"]
+}

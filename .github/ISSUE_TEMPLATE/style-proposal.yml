@@ -1,0 +1,38 @@
+name: Propose a style
+description: Suggest a new video style before you build it.
+labels: ["style proposal"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Style name
+      description: Lowercase with hyphens, for example "kinetic-type".
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What film does it make, and what is it for?
+      description: Two or three sentences. Where it plays, how long, what it starts from.
+    validations:
+      required: true
+  - type: textarea
+    id: different
+    attributes:
+      label: Closest existing style, and why this is different
+    validations:
+      required: true
+  - type: input
+    id: reference
+    attributes:
+      label: A film in this style
+      description: Link the film or creator it is learned from.
+    validations:
+      required: true
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Engine
+      options: ["remotion", "hyperframes", "ffmpeg", "python", "other"]
+    validations:
+      required: true

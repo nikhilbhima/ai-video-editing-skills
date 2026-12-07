@@ -1,0 +1,14 @@
+{
+  "name": "ai-video-editing-skills",
+  "owner": {
+    "name": "Nikhil Bhima",
+    "url": "https://github.com/nikhilbhima"
+  },
+  "plugins": [
+    {
+      "name": "ai-video-editing",
+      "source": "./",
+      "description": "Every skill: the core, the reference library and all video styles."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Changelog
+
+All notable changes are listed here. Versions follow [Semantic Versioning](https://semver.org).
+
+## Unreleased
+
+- First public version: `video-core`, `video-references` and six styles (`talk-clips`,
+  `paper-collage`, `product-film`, `match-cut`, `screen-demo`, `event-recap`).
+- Example films for `product-film`, `match-cut`, `screen-demo` and a one-take 3D world, with the numbers behind each.
+- `product-film` gains an eighth look, UI story (a new look told in the app's own UI, about 20 s),
+  with its example film.
+- `scripts/add_example.py`: add a finished film to `examples/` in one command; `check.py` fails
+  while an entry is unfinished.

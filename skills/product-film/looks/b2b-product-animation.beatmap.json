@@ -1,0 +1,77 @@
+{
+  "source": "Vessla.ai launch film by Titouan Gillet (@titouangillet_, vizionary.fr), posted on X: https://x.com/titouangillet_/status/2121274000810868804",
+  "measured_with": "video-core study.py and beatgrid.py on the posted copy (1080x778, 25 fps, a labelled section bar burned in under the picture)",
+  "note": "Numbers only. The film itself, its frames and its copy belong to its makers and are not included.",
+  "duration_s": 60.46,
+  "fps": 25,
+  "bpm": 100.0,
+  "beat_s": 0.6,
+  "bar_s": 2.4,
+  "first_downbeat_s": 1.285,
+  "cuts_s": [8.52, 10.72, 15.68, 18.48, 28.16, 34.28, 41.44, 47.84, 53.84],
+  "shots": {
+    "count": 10,
+    "shortest_s": 2.2,
+    "median_s": 6.3,
+    "longest_s": 9.7
+  },
+  "loudness": {
+    "integrated_lufs": -24.9,
+    "lra_lu": 6.8,
+    "peak_dbfs": 0.0
+  },
+  "drops": [
+    {
+      "t": 1.74,
+      "rise_db": 17.4
+    },
+    {
+      "t": 5.43,
+      "rise_db": 19.4,
+      "at": "the problem section starts"
+    },
+    {
+      "t": 22.66,
+      "rise_db": 9.5,
+      "at": "the logo lands, the solution starts"
+    }
+  ],
+  "sections": [
+    {
+      "name": "hook",
+      "from_s": 0.0,
+      "to_s": 5.0,
+      "job": "the buyer's world as small icons of their tools, then one line naming the mess"
+    },
+    {
+      "name": "problem",
+      "from_s": 5.0,
+      "to_s": 22.5,
+      "job": "seven pains, one 2 to 4 word line each with its own small visual, the last three are the cost"
+    },
+    {
+      "name": "solution",
+      "from_s": 22.5,
+      "to_s": 34.5,
+      "job": "logo, one category line, three lines that answer the pains"
+    },
+    {
+      "name": "demo",
+      "from_s": 34.5,
+      "to_s": 48.0,
+      "job": "real UI, one workflow, small and calm, one line on what people still do"
+    },
+    {
+      "name": "benefits",
+      "from_s": 48.0,
+      "to_s": 54.0,
+      "job": "three outcomes stacked one at a time, each the reverse of a pain"
+    },
+    {
+      "name": "cta",
+      "from_s": 54.0,
+      "to_s": 60.46,
+      "job": "the wordmark big, one small button clicked by a cursor"
+    }
+  ]
+}

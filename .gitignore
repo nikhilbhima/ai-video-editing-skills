@@ -1,0 +1,19 @@
+node_modules/
+out/
+renders/
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# rendered films, footage and audio never go in git (previews live on GitHub releases)
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.m4a
+*.aiff
