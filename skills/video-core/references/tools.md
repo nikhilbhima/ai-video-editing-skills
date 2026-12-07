@@ -87,6 +87,7 @@ vertical camera, not chase the face. The talk-clips skill's `reframe.py` does th
 | A score written as notes in numpy | Free | Yours | Last resort; every hit on the clock by construction; sounds plain (`sound.md`) |
 | ElevenLabs Music, composition plans (`music.py`) | About $0.15 a minute | Paid plans, except film, TV, radio and games without Enterprise | Plans validated before sending (sections of 3 s or more). Ignores timestamps in a prompt; naming a real artist errors. 1 to 3 jobs at once |
 | Google Lyria (Gemini API) | About $0.08 a song | Google claims no ownership; SynthID watermark | Returned the asked BPM in every measured take. Its copyright filter refuses some prompts at no charge |
+| Google Lyria 3 Clip through [treg](https://treg.to) (`google-ai.music-gen.lyria-3-clip`) | About $0.04 for a 30 s take | As Lyria | Came back at 119.99 BPM when asked for 120. Stretch it with bar-line cuts (`sound.md`) |
 | Stable Audio API | About $0.08 a generation | Yes, ads allowed | |
 | Suno, Udio | n/a | n/a | No usable API or not commercial. Don't use |
 
@@ -136,6 +137,9 @@ product itself (`generated-footage.md`).
 - **fal** holds most models on one prepaid balance and one key (`FAL_KEY`). Read the balance first
   (GET https://rest.alpha.fal.ai/billing/user_balance with the key), tell the user, and ask before any
   paid run with the cost. If a card fails at fal's checkout, try paying in your own currency.
+- **treg** (treg.to) is a second one-key route to many providers' models, with prices shown before
+  each call. Image edits on Gemini 3 Pro Image cost about $0.03 there; reference images need public
+  URLs (`treg host <file>`).
 - Images: Nano Banana (Gemini image) about $0.03 an image, Nano Banana Pro about $0.15 on fal
   ($0.134 on Google's own API); GPT Image; FLUX.
 - Image to video: Kling 3.0 (about $0.11 to $0.17 a second at 1080p), Veo 3.1 (about $0.40 a second
@@ -202,6 +206,9 @@ the CC0 sounds, `licenses.md`).
 - `sources.md`: footage, image, music and sound-effect sources with their licences, Clipstral and
   the archive APIs.
 - rea-video (Apache-2.0): a shot-by-shot breakdown of a reference.
+- [Monid](https://app.monid.ai): paid data APIs on one key, for what plain fetching cannot reach:
+  Reddit threads and comments (its TikHub endpoints, about $0.0015 a call) and SEO numbers
+  (DataForSEO, Ahrefs) for an explainer's real figures.
 - A headless browser (Playwright, or the agent's own) for screenshots of the product's site.
 - Idea galleries, never copied: prompt-motion.com and the Awesome Opus 5.5 Videos list.
 
