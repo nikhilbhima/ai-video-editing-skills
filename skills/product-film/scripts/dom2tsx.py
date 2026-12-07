@@ -26,6 +26,19 @@ ATTRS = {"class": "className", "for": "htmlFor", "viewbox": "viewBox", "tabindex
          "preserveaspectratio": "preserveAspectRatio", "gradientunits": "gradientUnits", "gradienttransform": "gradientTransform",
          "xlink:href": "href", "colspan": "colSpan", "rowspan": "rowSpan", "spellcheck": "spellCheck"}
 DROP = {"data-dc-tpl", "xmlns:xlink", "onclick", "oninput"}
+SKIP_TAGS = {"script", "style", "iframe", "object", "embed", "noscript", "template"}
+TAG_OK = re.compile(r"^[A-Za-z][A-Za-z0-9-]*$")
+ATTR_OK = re.compile(r"^[A-Za-z_:][A-Za-z0-9_.:-]*$")
+URL_ATTRS = {"href", "src", "xlink:href", "action", "formaction", "poster"}
+
+
+def safe_attr(k, v):
+    """Pages can carry anything: keep only plain names, never handlers or script URLs."""
+    if not ATTR_OK.match(k) or k.lower().startswith("on"):
+        return False
+    if k.lower() in URL_ATTRS and v and re.sub(r"[\s\x00-\x1f]", "", v).lower().startswith(("javascript:", "vbscript:", "data:text/html")):
+        return False
+    return True
 
 
 def camel(prop):
@@ -122,11 +135,13 @@ def emit(n, ind=0):
     pad = "  " * ind
     if isinstance(n, str):
         return None
+    if n.tag in SKIP_TAGS or not TAG_OK.match(n.tag):
+        return None
     tag = SVG_TAGS.get(n.tag, n.tag)
     jsx_tag = "Img" if tag == "img" else tag
     parts = []
     for k, v in n.attrs:
-        if k in DROP:
+        if k in DROP or not safe_attr(k, v):
             continue
         name = attr_name(tag, k)
         if k == "style":
@@ -156,7 +171,9 @@ def emit(n, ind=0):
                 text = re.sub(r"\s+", " ", k)
                 kids.append(pad + "  " + "{" + json.dumps(text) + "}")
         else:
-            kids.append(emit(k, ind + 1))
+            out = emit(k, ind + 1)
+            if out is not None:
+                kids.append(out)
     if tag == "textarea":
         return pad + open_ + " />"
     if not kids:
@@ -170,6 +187,8 @@ def main():
     ap.add_argument("name", help="the React component's name, e.g. Board")
     a = ap.parse_args()
     src, name = a.dump, a.name
+    if not re.fullmatch(r"[A-Z][A-Za-z0-9_]*", name):
+        sys.exit("the component name must be a React name, e.g. Board")
     p = P()
     p.feed(open(src, encoding="utf-8").read())
     host = find(p.root, lambda x: ("class", "sc-host") in x.attrs) or find(p.root, lambda x: x.tag == "body")

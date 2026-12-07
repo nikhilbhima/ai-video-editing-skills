@@ -93,10 +93,17 @@ def strip_html(s):
     return html.unescape(re.sub(r"<[^>]+>", " ", s or "")).strip()
 
 
+def safe_id(i):
+    """Ids come from outside APIs and name files on disk: letters, digits, _ . - only, never '..'."""
+    s = re.sub(r"[^A-Za-z0-9_.-]+", "_", str(i)).strip("._")[:120]
+    return s.replace("..", "_") or "item"
+
+
 def row(**kw):
     out = {k: "" for k in FIELDS}
     out.update(width=0, height=0)
     out.update(kw)
+    out["id"] = safe_id(out["id"])
     return out
 
 
@@ -245,7 +252,7 @@ def search(args):
             f.write(json.dumps(c) + "\n")
 
     def thumb(c):
-        p = out / "thumbs" / f"{c['id']}.jpg"
+        p = out / "thumbs" / f"{safe_id(c['id'])}.jpg"
         if p.exists() and p.stat().st_size > 0:
             return
         data = get(c["thumb_url"], raw=True)
@@ -271,7 +278,7 @@ def target(c, out):
     if c["source"] == "nasa" and url.lower().endswith((".tif", ".tiff")) and c.get("alt_url"):
         url = c["alt_url"]
     ext = Path(urllib.parse.urlparse(url).path).suffix.lower() or ".jpg"
-    return url, out / FOLDER[c["source"]] / f"{c['id']}{ext}"
+    return url, out / FOLDER[c["source"]] / f"{safe_id(c['id'])}{ext}"
 
 
 def fetch(args):
@@ -310,7 +317,7 @@ def sheet(args):
         return
     out = Path(args.out)
     cands = [c for c in load(out).values() if not args.query or c["query"] == args.query]
-    cands = [c for c in cands if (out / "thumbs" / f"{c['id']}.jpg").exists()]
+    cands = [c for c in cands if (out / "thumbs" / f"{safe_id(c['id'])}.jpg").exists()]
     if not cands:
         sys.exit("no previews to show")
     S, cols = 220, args.cols
@@ -320,7 +327,7 @@ def sheet(args):
     for k, c in enumerate(cands):
         x, y = (k % cols) * S, (k // cols) * (S + 30)
         try:
-            t = Image.open(out / "thumbs" / f"{c['id']}.jpg").convert("RGB")
+            t = Image.open(out / "thumbs" / f"{safe_id(c['id'])}.jpg").convert("RGB")
             t.thumbnail((S - 6, S - 6))
             img.paste(t, (x + (S - t.width) // 2, y + (S - t.height) // 2))
         except Exception:  # noqa: BLE001  (a broken preview just stays blank)
