@@ -167,12 +167,13 @@ Recorded CC0 sounds to layer over the kit: `assets/sounds/kenney/` (25 files, RE
 - `references/interview.md`: the questions to ask, the defaults, and what to find out yourself.
 - `references/workflow.md`: the flow in detail, the plan message, DIRECTION.md, the one clock, commands.
 - `references/craft.md`: the idea, pacing numbers, story shapes, the look, what reads as slop.
+- `references/hooks.md`: hooks and retention for short videos: the first line, the first frame, sound, the payoff.
 - `references/directing.md`: briefs as numbers, motion numbers, follow-ups, long runs, a review jury.
 - `references/moves.md`: named edit moves (box-flash captions, pixel portals, grid reveals) in code.
 - `references/sound.md`: music, voice, effects, the mix and mastering, with prompt libraries.
 - `references/finish.md`: checking every cut, then delivering it.
 - `references/notes.md`: what the user's notes usually mean, and how to act on them.
-- `references/research.md`: studying reference films, reading X posts, found pictures, the product.
+- `references/research.md`: studying reference films, what works in a niche now, reading X posts, found pictures, the product.
 - `references/sources.md`: where to find footage, images, music and sound effects you may use, and how to search your own footage by words.
 - `references/tools.md`: every tool by job, free option first, Apple built-ins on a Mac, with costs.
 - `references/licenses.md`: what can go in a published film (engines, code, sound, voices, images).

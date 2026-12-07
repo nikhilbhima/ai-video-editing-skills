@@ -11,3 +11,6 @@ All notable changes are listed here. Versions follow [Semantic Versioning](https
   with its example film.
 - `scripts/add_example.py`: add a finished film to `examples/` in one command; `check.py` fails
   while an entry is unfinished.
+- `video-core` gains `references/hooks.md` (hooks and retention for short videos, with credits) and
+  a "What is working in a niche" step in `research.md` using Monid's free Reddit, TikTok and YouTube
+  tools.

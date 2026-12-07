@@ -206,9 +206,10 @@ the CC0 sounds, `licenses.md`).
 - `sources.md`: footage, image, music and sound-effect sources with their licences, Clipstral and
   the archive APIs.
 - rea-video (Apache-2.0): a shot-by-shot breakdown of a reference.
-- [Monid](https://app.monid.ai): paid data APIs on one key, for what plain fetching cannot reach:
-  Reddit threads and comments (its TikHub endpoints, about $0.0015 a call) and SEO numbers
-  (DataForSEO, Ahrefs) for an explainer's real figures.
+- [Monid](https://app.monid.ai): data APIs on one key, for what plain fetching cannot reach.
+  Reddit, TikTok and YouTube are free (search, posts, comments, channel videos, YouTube
+  transcripts; a shared daily limit): use them to see what works in a niche (`research.md`).
+  Paid per call: SEO numbers (DataForSEO, Ahrefs) for an explainer's real figures.
 - A headless browser (Playwright, or the agent's own) for screenshots of the product's site.
 - Idea galleries, never copied: prompt-motion.com and the Awesome Opus 5.5 Videos list.
 

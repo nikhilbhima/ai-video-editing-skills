@@ -52,7 +52,7 @@ the user pick one (`workflow.md`, Pitching the idea).
 
 ## Pacing numbers
 
-- The first 2 seconds decide if anyone watches. Open on motion or a strong line, never a logo.
+- The first 2 seconds decide if anyone watches. Open on motion or a strong line, never a logo. For a short, the hook rules are in `hooks.md`.
 - The first big moment (the drop) lands by 10 to 14 s. Before it: one unbroken build. After it:
   one idea per bar or two.
 - Films under 30 s: the drop lands about a third of the way in (4 to 5 s in a 12 s teaser).
