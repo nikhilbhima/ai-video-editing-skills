@@ -157,7 +157,11 @@ deliverable it is a reel; as a tool it is how to pitch a look (`workflow.md`, Pi
 **Code under the art.** The art fills the top two thirds; below it, a code editor titled with the
 file (`sunset.py`), a "running · 30 fps" line, the line drawing the current element highlighted, and
 small live counters ("birds 5", "t 03.60s"). Proof that it is made in code. Build the art first and
-let a calm layer (snow, drifting light) ease in after the main reveal.
+let a calm layer (snow, drifting light) ease in after the main reveal. Two ways to make the art:
+drawn in code (a script fills a grid of letters or dots frame by frame, and the panel shows that same
+script), or a moving character (animate it in Blender, build the frames in Three.js, then map each
+frame to letters with Three.js's own `AsciiEffect` or to colour halftone dots in code). These reels
+ride a real song the person picks, often a choir cover or an instrumental, not a generated bed.
 
 **Same prompt, two panes.** Split screen, the loser's pane tinted red and the winner's green, the same
 prompt over both, one stat pill under each (lines, time, tokens).
