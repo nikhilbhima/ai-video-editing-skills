@@ -95,9 +95,15 @@ Free by default, paid only if you say so.
   people; larger companies need a [Remotion company licence](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
   [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache-2.0) is the alternative engine.
   Styles marked `ffmpeg` or `python` need no Remotion licence.
-- **Sound:** music, effects and voice from ElevenLabs, Mistral or Google if you have a key;
-  otherwise free tracks, CC0 effects (a set from [Kenney](https://kenney.nl) is included), effects
-  made in code, and Kokoro, a free voice that runs on your laptop.
+- **Sound:** music, effects and voice from ElevenLabs, Mistral, Google or Fish Audio if you have a
+  key; otherwise free tracks, CC0 effects (a set from [Kenney](https://kenney.nl) is included),
+  effects made in code, and Kokoro, a free voice that runs on your laptop.
+- **Generated pictures and clips (optional, paid):** [fal](https://fal.ai) for most image and video
+  models on one key (Nano Banana, GPT Image, FLUX, Kling, Veo, Seedance) and Topaz upscaling, or
+  FLUX free on a Mac with 16 GB. The agent shows the cost and asks first, and never generates UI,
+  text or logos.
+- **Apple built-ins on a Mac, free and local:** cutting a person out of footage, finding and
+  centring faces, voice isolation and 4x upscaling.
 - **Footage and pictures:** public-domain and openly licensed archives, museums and stock libraries,
   listed with their licences in
   [`skills/video-core/references/sources.md`](skills/video-core/references/sources.md).
