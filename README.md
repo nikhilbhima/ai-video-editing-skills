@@ -1,13 +1,15 @@
 # AI Video Editing Skills
 
+<a href="examples/README.md"><img src="examples/reel.webp" width="100%" alt="Moments from six films made with these skills: a product launch, a UI story, a hype trailer, a match cut, a 3D world and a starter pack"></a>
+
+Every film above was made by an AI agent following these skills. [Watch all eleven](examples/README.md).
+
 Video skills for your AI agent. Pick a style, bring your footage, photos or idea, and your agent
 makes the film: the cut, the motion, the music and sound, and a check of every frame before you
 see it.
 
 Works with Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and any other agent that reads
 [Agent Skills](https://agentskills.io).
-
-<!-- hero: one short reel of every style, all made from the same sample material -->
 
 ## Install
 
