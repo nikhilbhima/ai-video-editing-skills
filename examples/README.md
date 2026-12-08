@@ -121,6 +121,24 @@ glass piece splits into three looks, the app builds itself, the world turns from
 - Made with: Remotion, ElevenLabs music and effects.
 - Look: [`ui-story`](../skills/product-film/looks/ui-story.md).
 
+### One day
+
+<a href="https://github.com/nikhilbhima/ai-video-editing-skills/releases/download/examples/one-day.mp4"><img src="posters/one-day.jpg" width="480" alt="One day film: a Mac app in every app from morning to night"></a>
+
+A Mac voice app on one screen from 9:41 AM to night: the app stays in its spot while the apps
+around it change, one sentence in each, and a line planted at noon pays off at night on the song's
+lyric. Mellow, not hype.
+
+- 35 s, 1920 x 1080, 30 fps, -14.6 LUFS, for X with sound.
+- A real song cut like a DJ edit: two bars of the intro dropped, a jump from the band entry to the
+  chorus pickup on matching chords, the payoff line on the lyric at about 22 s. No sound effects.
+- The whole screen in frame all film, windows scaled 1.35x so every typed line reads; the wallpaper's
+  own light goes from morning to night.
+- Four cuts in one night; a full render takes about 2 minutes.
+- Made with: Remotion, Demucs (the vocal stem), DiceBear avatars (CC0), the macOS dynamic
+  wallpaper. Music: Fleetwood Mac, "Everywhere".
+- Look: [`one-day`](../skills/product-film/looks/one-day.md).
+
 ## match-cut
 
 ### Circles

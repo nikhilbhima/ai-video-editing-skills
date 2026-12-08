@@ -17,8 +17,8 @@ metadata:
 
 A motion-graphics film for a product, app or feature launch, written as code: the product's real
 screens, type that lands on the beat, a drop, an end card, all cut to music that was generated
-and then measured. Eight looks live in `looks/`: product launch, hype trailer, quote film, feature
-reel, site loop, B2B product animation, starter pack and UI story. Not for a recorded run of real software
+(or picked) and then measured. Nine looks live in `looks/`: product launch, hype trailer, quote film,
+feature reel, site loop, B2B product animation, starter pack, UI story and one day. Not for a recorded run of real software
 (`screen-demo`) or a clip from existing footage (`talk-clips`).
 
 The engine is Remotion by default: it gives true motion blur, rebuilt UI and text that lands on a
@@ -77,6 +77,7 @@ knows), where it plays and what assets exist. Open the look's file, then design 
 | [B2B product animation](looks/b2b-product-animation.md) | A business tool whose buyer feels the pain daily; watched muted | about 60 s | 100 BPM, a quiet bed at about -25 LUFS, no voice | music at 5.4 s, logo at 22.7 s |
 | [Starter pack](looks/starter-pack.md) | A product in a world everyone has pictures for; an online crowd in on the joke | 30 to 35 s | a hard beat around 145 BPM, no voice | 13 to 14 s |
 | [UI story](looks/ui-story.md) | A new look, theme or redesign; the change is visual; watched muted | about 20 s | 120 BPM glassy pop, no voice | the colour change at 14 s, after a silent beat |
+| [One day](looks/one-day.md) | A tool that lives in every app; warmth over features; watched with sound | about 35 s | a real song about 115 BPM, no effects | the payoff line on the lyric at about 22 s |
 
 Short forms live in `looks/product-launch.md`: a teaser (8 to 15 s, drop at a third), a brand ad
 (8 to 15 s, one object, one twist, one line, no UI) and the keynote look built in HyperFrames
@@ -180,7 +181,7 @@ On top of the core finish checks (`../video-core/references/finish.md`):
 
 ## Learn more
 
-- `looks/*.md`: the eight looks, each with its shape in seconds, craft, keep and change, a worked
+- `looks/*.md`: the nine looks, each with its shape in seconds, craft, keep and change, a worked
   case and its credit. `looks/*.beatmap.json`: the measured numbers of the two studied films.
 - `references/real-ui.md`: getting the product's real screens in: staging pages in Playwright,
   `dom2tsx.py`, rebuilding from CSS, showing the product, UI gotchas.
