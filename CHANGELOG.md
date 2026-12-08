@@ -16,3 +16,6 @@ All notable changes are listed here. Versions follow [Semantic Versioning](https
 - `video-core` gains `references/hooks.md` (hooks and retention for short videos, with credits) and
   a "What is working in a niche" step in `research.md` using Monid's free Reddit, TikTok and YouTube
   tools.
+- `video-core` moves gain the layer split (one photo split into its objects with an image model,
+  spread apart in depth and rebuilt piece by piece), with its example film; `research.md` adds
+  Monid's free X search.

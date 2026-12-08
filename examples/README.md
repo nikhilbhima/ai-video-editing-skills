@@ -169,6 +169,23 @@ tool), on one real link.
 - Made with: VHS, ffmpeg (`retime.sh`), Remotion.
 - Style: [`screen-demo`](../skills/screen-demo/SKILL.md).
 
+## video-core
+
+### Layer split
+
+<a href="https://github.com/nikhilbhima/ai-video-editing-skills/releases/download/examples/layer-split.mp4"><img src="posters/layer-split.jpg" width="480" alt="A Tokyo street photo split into layers in 3D"></a>
+
+A generated Tokyo street comes apart into its objects, floats apart in depth, empties down to a bare
+road, then rebuilds piece by piece, the cat last. Made for X the day after the model launched.
+
+- 13 s, 1920 x 1080, 30 fps.
+- One image split into six layers by the model, then cut into ten objects by their alpha; the stack
+  differs from the source by about 5 in 255 on average.
+- About 25 minutes from the first generated image to the delivered file; about $2 on fal across
+  eight images and three splits, the tries that did not make it included. No sound.
+- Made with: Nano Banana 3 on fal (the image and the layer split), HyperFrames (CSS 3D and GSAP).
+- Move: [`layer split`](../skills/video-core/references/moves.md).
+
 ## More styles, skills coming
 
 ### One-take 3D world

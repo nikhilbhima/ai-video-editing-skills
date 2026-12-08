@@ -92,6 +92,38 @@ depths, with dark gaps, flying apart and back. N copies of the clip, each clippe
 each with its own `translateZ` and a small rotation under one perspective camera. The HyperFrames
 `vfx-shatter` block does this.
 
+**Layer split.** One photo comes apart into its real objects, floats apart in depth, and goes back
+together. After Google DeepMind's Nano Banana 3 launch demo (X, December 2026), which spread a park
+photo into five depth layers. Build it in four steps:
+
+- *Cut.* An image model that splits a picture into registered layers does the cutting: Nano Banana
+  3's layer decomposition (`google/nano-banana-3/layer-decomposition` on fal) returns 3 to 6
+  full-canvas PNGs and fills in the background behind every object. Name each layer in `layers`,
+  starting with the clean background, and give the background everything you do not name (the far
+  end of a street, a wall), or that part comes back blank. The background arrived last in the list,
+  not first: find it as the one fully opaque PNG.
+- *More pieces than layers.* Six is the ceiling, so group the objects by distance, then cut each
+  layer into its separate objects yourself: label the alpha's connected regions (`scipy.ndimage.label`,
+  drop specks under about 2,500 px), save each crop with its offset. Six layers gave ten objects.
+- *A photo made for it.* When the photo is generated, ask for objects spaced apart with open space
+  around each and at clear depths: people, an animal, a vehicle, trees, buildings, a landmark, sky.
+  Touching objects come out as one piece. Stack the pieces back and diff against the source before
+  animating (a mean difference of about 5 in 255 is fine); crossfading the original photo over the
+  stack at the start and end hides small losses such as birds.
+- *The move* (13 s): the photo holds 1 s; the camera swings to about -38° around Y and 9° around X
+  at 0.6 scale in 2.5 s `power2.inOut` while the layers spread 250 px apart in Z, back layer first,
+  each sheet showing a 2 px outline at about 55 % white; a 2 s orbit while every object lifts 110 px
+  off its sheet; the objects lift off upward (0.55 s `power3.in`, front first, 0.06 s apart) as the
+  camera comes home flat; a beat on the empty background; then each object flies back in its own
+  way, 0.15 to 0.4 s apart: the landmark rises behind a bottom-up `clip-path`, buildings slide in
+  from the sides, trees drop, a vehicle drives in, people walk or ride in, the smallest animal
+  drops last with `back.out(2)`. Pulling the objects toward the camera instead turned them into
+  big see-through ghosts.
+
+In HyperFrames: one `perspective` (about 2300 px) on the scene root, a `preserve-3d` camera, a
+`preserve-3d` div per layer, the objects as absolutely placed crops inside. On fal in December 2026
+a 2K image cost about $0.08 and a six-layer split about $0.40.
+
 **A heading card that becomes the scene heading.** The chapter title sits alone, big and centred;
 then it shrinks into the top-left while the scene's window rises in under it. Draw the heading once
 at the big size and only scale and move it (`translateX` from -50 % to 0 with `scale` from 1 to

@@ -71,8 +71,8 @@ Granola, Cursor and Nothing.
 ## What is working in a niche
 
 Before cutting a short, look at what is getting views in its niche this month: the top videos, how
-they open, and what people say about them. [Monid](https://app.monid.ai) serves Reddit, TikTok and
-YouTube for free to any agent: search, posts, comments, channel videos and YouTube transcripts. It
+they open, and what people say about them. [Monid](https://app.monid.ai) serves Reddit, TikTok,
+YouTube and X for free to any agent: search, posts, comments, channel videos and YouTube transcripts. It
 needs a free Monid API key (ask the user to make one and add it with `monid keys add`). The free
 tools share a daily limit per workspace (lower for transcripts), and calls fired in parallel get
 errors: run them one at a time.
@@ -84,7 +84,12 @@ monid run -p sft -e /free/youtube/search -i '{"query":"<niche>","limit":10}' -w 
 monid run -p sft -e /free/youtube/transcript -i '{"video":"<id>","language":"en"}' -w 60 -o refs/<id>.json
 monid run -p sft -e /free/reddit/search  -i '{"query":"<niche>","limit":10}' -w 60 -o refs/reddit.json
 monid run -p sft -e /free/reddit/comments -i '{"post":"<post id>","limit":40}' -w 60 -o refs/<post>.json
+monid run -p sft -e /free/x/search       -i '{"query":"<niche>","limit":20}' -w 90 -o refs/x.json
 ```
+
+X search returns up to 20 posts by relevance, each with its views, likes, reposts and date; for a
+trend, run three to six related queries and rank the merged list by views. The inputs go in the
+body (`-i`), not `--query`.
 
 TikTok search returns about 10 videos a call with captions, views and dates, not transcripts; run a
 few related queries and merge them. Then:
