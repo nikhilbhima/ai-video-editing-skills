@@ -296,3 +296,10 @@ encode. Then check the delivered file, not the WAV:
   clicks turns to mud (keep bass dry, runs nearly dry).
 - Adding a section late: whole bars, every later time moved by the same amount.
 - A clip's picture can end before its sound: hold the true last frame, never freeze past it.
+- A big hit effect on the music's own hit sounds like two hits (a flam) when the two attacks sit a
+  few milliseconds apart. Drop the effect; the music's hit is the hit. If that hit sits off the
+  frame you cut on, measure its attack (`onsets.py --low`) and insert the difference as silence in
+  a quiet spot just before it, so everything after moves together.
+- A run of repeated effects (ticks, swooshes, one per beat) adds up under the master limiter. Keep
+  its deepest hold (printed by `mix.py` and `mixcheck.py`) under about 3 dB: lower the run's gain
+  per event, or drop every other one, rather than the music.

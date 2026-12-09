@@ -63,6 +63,18 @@ and off. Composite it additively (`mix-blend-mode: plus-lighter`, or ffmpeg
 digital flutter on the sound. For a transition that covers the whole frame, the HyperFrames
 `grid-pixelate-wipe` block.
 
+**Card pack swipe.** A stack of collectible cards, one per item in a list; on each beat the front
+card lights, a glint crosses it and it swipes off to the right with a turn, and the next comes
+forward (the music apps' wrapped trading cards). In code: each card at depth k sits at x = 18k px,
+y = -14k px, turned 2.4k degrees, scaled 1 - 0.035k and dimmed about 55 % behind the front; one
+counter steps on the beat and drives every card. The swipe starts 0.3 s before the beat and runs
+0.42 s (power2.inOut) to x = +1000 px, y = -70 px, 16 degrees; the glint starts 0.14 s before and the
+card's name lights 0.2 s before, so the light, not the swipe, lands on the beat. The card face is
+part of the look: a foil border (a seven-stop brand gradient behind a 7 px inset), a number
+("#03", "03 / 07"), the real logo, an art window, the name. The last card scales about 4.6 times
+through the camera into the next scene. Sound: a soft swoosh whose peak sits on the beat. Fits a
+list of 5 to 8 items in a vertical film; more reads as scrolling.
+
 **Halftone grow.** A dot grid whose dots grow from nothing until they join and show the next image:
 dot radius from 0 to the cell's half-diagonal, optionally driven by the image's brightness so light
 areas fill first. Pairs with the two-colour look (`scripts/dither.py`).

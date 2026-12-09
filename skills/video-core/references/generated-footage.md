@@ -47,6 +47,18 @@ collapsing read as a disaster, crashes read as failure. Show the passing of time
 crowds, weather and silence instead. This is a judgement about tone, not a ban: a playful brand, a
 demolition company, or a user who asks for it can go there.
 
+## A matched set: cards, tiles, chapter art
+
+When a film needs several pictures that must read as one set (a card per product, a tile per
+chapter), make them in one run with one style. Give an image edit model two or three of the brand's
+own pictures as references for material, colour and light, and one shared style sentence; each
+prompt changes only the object. Ask for no text, no logos, no marks: the model draws the objects
+and nothing branded, and the real logo and every word go on top in code. Generate square at the
+model's high quality (about $0.21 an image at 1024 px with GPT Image 2.6 on fal), crop to the art
+window, look at the set side by side, and redo the odd one out with the same sentence. Keep each
+request and response beside its image, so anyone can see how it was made. Name a third party's
+product (a coin, a card network) only as a generic object; their marks need their yes.
+
 ## Worlds: one master still, every variant an edit of it
 
 1. Make one master still with a stand-in for the hero in place. A layout guide with a grey silhouette

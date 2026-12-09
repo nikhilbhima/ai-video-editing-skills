@@ -119,6 +119,17 @@ For X, also consider a drop-first cut that starts one frame before the big momen
 in the feed, and a film whose first second is a black frame with a dot loses people. Offer it as a
 second file; let the user choose.
 
+## Single clips for a swipe post
+
+A film made of cards can also post as a swipe post (a carousel of single clips). Build the film so
+each card works alone, then cut each card from the master: start on its first frame, stop before
+its hand-over to the next card (the last 0.4 s, where text leaves and footage closes), but keep
+everything up to a hard cut such as a drop or a hit. Fade the audio in over 0.06 s and out over the
+last 0.25 s, and encode each clip like the X file above. Check the post's size first: brand swipe
+posts on X mostly use 4:5 (1080x1350), so build in that size from the start if it will be one. On X,
+turning sound on for one clip in a swipe post turns it on for all of them, so every clip needs a
+clean start and end with sound.
+
 ## Keeping every cut
 
 Commit each cut in the film's own git ("cut 3: tighter intro, slice back"), so any earlier cut can be

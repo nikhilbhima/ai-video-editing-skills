@@ -19,3 +19,7 @@ All notable changes are listed here. Versions follow [Semantic Versioning](https
 - `video-core` moves gain the layer split (one photo split into its objects with an image model,
   spread apart in depth and rebuilt piece by piece), with its example film; `research.md` adds
   Monid's free X search.
+- `product-film` gains a tenth look, year wrapped (a brand's year as a deck of vertical cards cut to
+  one track, each card also a slide of a swipe post); `video-core` gains the card pack swipe move, a
+  matched set of generated card art, two mixing gotchas (a doubled hit, a run of effects under the
+  limiter) and single clips for a swipe post.
