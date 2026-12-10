@@ -15,6 +15,7 @@ Two rules first. One move per beat, chosen in the plan, never stacked to make a 
 - The speaker
 - Inserts for a claim
 - Layouts
+- Effect names editors use
 - A finishing pass
 
 ## Captions and words
@@ -143,6 +144,27 @@ small/big, origin top-left), so the resting heading lands on the same pixels in 
 the window about 7 frames after the words move, or the two cross mid-screen. 16 frames for the move.
 The first card is whole on frame 0: it is the thumbnail.
 
+**Calendar hub.** A month calendar is the film's map; each date opens into that day's clip. From
+@sephmadeit's travel-vlog intro (Instagram, 23K likes, After Effects, already copied by other
+editors), measured at 3 frames a second: the film opens close on a soft red disc marking the 30th,
+pulls back to a light calendar with a "3 Sept, 2026 Thursday" header, and the disc slides along the
+row to the 3rd in about 1 s while the camera pushes in and the grid bends toward the lens (the
+weekday labels curve). On the 3rd the disc swells, the day's photo appears inside it about 4 s in,
+and it turns into a rounded card with a soft drop shadow; a dark panel listing the day's places
+slides in from the right, and one place opens into a card (photo, title, tags) with the footage
+playing in it. Build the calendar as HTML, move the disc and the camera with GSAP, and bend the grid
+with a barrel warp (a WebGL pass, or ffmpeg's `lenscorrection` on the rendered frames, untested
+for this look). Fits a year in review: months or launch days as the cells.
+
+**Design-studio type and image.** A two-colour system (red with white or black) where pictures and
+letters trade places. From @dmat.yt's 11-effect breakdown of a "rose petal" studio reel (Instagram,
+watched): the subject cut out on white with thin guide lines and red crosshair dots where they
+cross; a macro push into the subject; a pixel-block dissolve; a hard smash to red; detailed crops
+of the subject in a row, each with a bounding box and corner handles, moving along a curved path;
+letters popping in; black to white; the subject rebuilt as a mosaic of square glyphs; and a square
+photo standing in for one letter of a word ("STU▢IES"). Every piece is flat: HTML and CSS with a
+mask for the cut-out, `grid-pixelate-wipe` for the dissolve.
+
 ## The speaker
 
 **Pixel portal.** The speaker appears through a growing ring of chunky square pixels in the brand
@@ -172,6 +194,15 @@ Short looks that stand in for a sentence nobody wants to read:
 - **Swiss grid**: a red block and a black circle on a cream grid with one line of type, for a design
   or principle statement.
 - **Ink doodle**: a hand-drawn stick-figure scene, for a relatable before-and-after.
+
+**A number ladder.** Three dated figures, one per beat, each bigger than the last, the biggest last:
+"In March 2025 it was valued at about $61 billion. By January, reports said $350 billion. And at
+the IPO? About $1.5 trillion." (@dopemotionzone, Instagram). Each figure gets the screen to itself.
+When one number has to land hard, show every digit (-$517,505,286,832, not "-$517B": @orbit.media.in
+did it as a big red glowing counter over a black-and-white cut-out), or count it up in a giant
+dot-matrix figure that gains its suffix as it lands ("100+", the counter act of the promo-teaser
+skill, designeraashish/skills, MIT). HyperFrames has `count-up`, `number-wheel` and
+`apple-money-count`. Real figures with a source only: no source, no number (`SKILL.md`, rule 2).
 
 **Sound you can see.** Pill-shaped clips with the sound's real waveform as white bars, an accent rim
 and a soft glow, in two staggered rows on a glowing line, sliding left past a fixed white playhead;
@@ -206,6 +237,27 @@ drawn in code (a script fills a grid of letters or dots frame by frame, and the 
 script), or a moving character (animate it in Blender, build the frames in Three.js, then map each
 frame to letters with Three.js's own `AsciiEffect` or to colour halftone dots in code). These reels
 ride a real song the person picks, often a choir cover or an instrumental, not a generated bed.
+For a loop, give every moving part a whole number of turns per loop: @lucentride.studio's koi pond
+sums 40 waves, and each wave's speed is `TAU * turns / LOOP` with `turns` a whole number, so every
+wave is back where it started on the last frame and the seam disappears (check it with
+`motionqa.py --loop`).
+
+**Stacked eye strips.** A 16:9 band in the middle of a black vertical frame, cut into four thin
+horizontal strips, each showing one person's eyes and brow, on a saturated red ground: one strip per
+person in the story, for "everyone in the crew has a role" (@propaganda_university, Instagram).
+
+**One person in colour.** A desaturated 16:9 crowd with only the person the line is about in colour,
+a faint 3x3 grid over the band and their name small in serif caps at the left (@monkeymotionss).
+The person comes from `cutout.swift` over a grey copy of the same frame (`hue=s=0`).
+
+**Grid lines over footage.** Thin black lines (about 2 px) cut full-bleed footage into uneven panels
+like a layout grid, with a fine pixel-mesh texture over everything and the title in big lowercase
+with a small line under it (@kreatize_). Calm and editorial; suits a serious story.
+
+**Breakdown reel.** For a how-to post about an edit: the creator talking on camera inside a paper
+border, a numbered list ("SFX breakdown:", "Effects breakdown:") at the top left that fills in one
+line as each item plays, and the edit itself as a rounded inset in the lower third. From @dmat.yt's
+breakdowns (Instagram). His end on a "comment EFFECTS" gate; end on the answer instead.
 
 **Same prompt, two panes.** Split screen, the loser's pane tinted red and the winner's green, the same
 prompt over both, one stat pill under each (lines, time, tokens).
@@ -215,6 +267,29 @@ image, not as a logo card.
 
 **Before-and-after.** The original and the edit on one clock, side by side, same size, one plain crop
 of the original. The talk-clips skill has the full method and its `compare.py`.
+
+## Effect names editors use
+
+When someone names an effect, find it in the HyperFrames catalog before building it
+(`npx hyperframes catalog --query "<the name>"`). The names below come from two motion-design
+breakdowns (@dmat.yt, 27 and 11 effects); the catalog item that does the job follows each.
+
+- Kinetic typography: `kinetic-center-build`, `caption-kinetic-slam`. Text scramble: `scramble-reveal`,
+  `matrix-decode`. Letters popping, per-letter swaps: `bottom-up-letters`, `kinetic-type-swap`.
+- Text blur swap, gradient blur mask: `blur-in`, `focus-blur-resolve`, `transitions-blur`.
+- 3D parallax: `parallax-zoom`, `parallax-device-dive`. Tunnel zoom: `gallery-tunnel`,
+  `zoom-through-transition`. 3D mockup spin, mockup compositing: `ui-3d-reveal`, `transitions-3d`.
+- Perspective grid: `perspective-marquee`. Grid or isometric stagger pop: `stagger-lattice`,
+  `grid-card-assemble`. 3D card fan: start from Card pack swipe above.
+- Light trails, bloom glow, glass light sweep: `light-sweep-pass`, `gloss-sweep`, `light-leak`.
+- Overshoot scale pop: `spring-pop`, `number-pop-in`. Shape layer morph: `morph-swap`,
+  `facet-morph`. Orbiting gradient blur: `mesh-gradient`, `flowing-gradient`.
+- Pixel block mask, pixel block dissolve: `grid-pixelate-wipe`. Number counter: `count-up`,
+  `number-wheel`. Hard smash, black to white: a cut on the hit, `flash-through-white`.
+- Not in the catalog, build by hand: line collapse reveal (lines draw in, then fold into the next
+  picture), 3D ribbon reveal and 3D shape burst (three.js), physics text (a seeded 2D physics step
+  per frame, so every render is the same), glyph mosaic (the subject redrawn as square glyphs, as
+  in `dither.py`), crops on a curved path (see Design-studio type and image).
 
 ## A finishing pass
 

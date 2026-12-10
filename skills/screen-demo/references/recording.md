@@ -29,6 +29,13 @@ will be on screen. Never record other windows, notifications or anything private
 Default to VHS for anything that runs in a terminal. It needs no screen, no permissions and no
 clean desktop, and every take starts from the same frame.
 
+For a GUI demo where the zooms should follow the cursor by themselves, OpenScreen
+(github.com/getopenscreen/openscreen, MIT, free, no watermark) records the screen and adds auto-zoom
+on the cursor, cursor smoothing and click effects; its headless command line edits a `.openscreen`
+file (zooms, notes, trims) and renders MP4 or GIF, and it ships an agent skill
+(`npx skills add getopenscreen/openscreen --skill openscreen-demo`). Not tested here yet: ask before
+installing, and judge its zooms against the hand-built ones in `editing.md`.
+
 ## Recording an agent or CLI headless (VHS)
 
 VHS ([charmbracelet/vhs](https://github.com/charmbracelet/vhs), MIT) types into a real terminal

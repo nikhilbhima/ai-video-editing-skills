@@ -11,6 +11,7 @@ user before spending their money or their time.
 - Soft footage: ask before upscaling
 - How much upscale: a partial blend
 - Wide shots: make the softness a style
+- Phone footage in HDR
 
 ## A speaker from a video call
 
@@ -115,3 +116,27 @@ python3 ../video-core/scripts/dither.py wide.mp4 out/wide-dither.mp4 --dark "#1a
 `halftone.py` turns the cut-out person (`seg/f` frames and `seg/m` masks from `cutout.swift`) into dots
 in the brand's colours: dark cells empty, local contrast so a face still reads. `dither.py` dithers the
 whole frame in two colours.
+
+## Phone footage in HDR
+
+iPhones record HDR by default. Dropped into a normal edit as it is, the clip looks washed out or
+blown out next to everything else. Check every phone clip before cutting:
+
+```
+ffprobe -v error -select_streams v:0 -show_entries stream=color_transfer -of csv=p=0 clip.mov
+```
+
+`arib-std-b67` is HLG and `smpte2084` is PQ (HDR10); `bt709` or nothing is already normal. Convert
+the HDR ones first. On a Mac, Apple's built-in converter tone-maps to normal BT.709 and keeps the
+size, vertical included:
+
+```
+avconvert --source clip.mov --preset Preset3840x2160 --output clip-sdr.mov
+```
+
+Tested in December 2026 on HLG test clips (landscape and vertical): out came H.264, BT.709, full
+size. Look at the first real converted clip next to the original before converting the rest. Off a
+Mac, an ffmpeg built with zscale can do it
+(`zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p`;
+not tested here, the Mac's ffmpeg has no zscale). Naomi Metzger's cookbook
+(github.com/naomimetzger/cookbook) does the same check before every edit.

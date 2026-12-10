@@ -42,6 +42,8 @@ Read the 2 fps sheet of the delivered file, not the source:
 - The first frame works as a thumbnail (X shows it before play): text or a strong image.
 - The end card holds 2 s or more.
 - Every fact on screen matches DIRECTION.md's sources.
+- Where films break, look at full size: the first frame, the last frame, both sides of every join,
+  the fastest motion, and anything small that has to be read (make-the-film's list).
 
 ## The motion check
 
@@ -114,6 +116,11 @@ ffmpeg -i film-master.mp4 -c:v libx264 -preset slow -crf 15 -profile:v high \
   -vf "scale=out_range=tv:in_range=pc" -pix_fmt yuv420p -color_range tv -g 60 \
   -c:a aac -b:a 256k -ar 48000 -movflags +faststart film-x.mp4
 ```
+
+When sound or the music will be made later, or by someone else, hand over a cue sheet with the film:
+one line per event from `timeline.json` (seconds, frame, what happens: cut, wipe, word lands, count
+lands, end), so each sound can sit on its frame without re-watching the cut. The promo-teaser skill
+(designeraashish/skills, MIT) writes one as `<film>.cues.json` beside every render.
 
 For X, also consider a drop-first cut that starts one frame before the big moment: X autoplays muted
 in the feed, and a film whose first second is a black frame with a dot loses people. Offer it as a

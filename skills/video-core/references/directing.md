@@ -202,6 +202,12 @@ From the same playbooks:
   revisions per shot. Give each team a different brief (three teams given one brief built the same
   thing), keep the shared rules under 40 lines (a 204-section rulebook cut output from 30
   worlds a day to a dozen), and expect agents to game whatever judge they are shown.
+- **What the agent sees shows up in the film.** make-the-film (JamesDimachkie/make-the-film,
+  Apache-2.0) measured it: in 19 runs of one prompt, starter code "copied itself into all 10 films
+  that saw it and none of the 9 that didn't". Hand an agent a part or an example only when the plan
+  calls for that exact shot; to study an example, describe what it does in the brief instead of
+  pasting its code. The same author's 57-line skill replaced a 36,000-word one "that lost to a
+  one-sentence prompt": keep briefs short.
 
 ## The independent jury
 

@@ -134,6 +134,27 @@ On top of the core finish checks in `../video-core/SKILL.md`:
 - The cut-out mode uses Apple Vision, so it needs macOS 14+. On other systems use the photo modes.
 - The Art Institute of Chicago blocks scripted access, so `museum.py` does not search it.
 
+## Other match cuts
+
+This skill makes circle runs from photos. For the kinds below, Supercut (github.com/0xpratzyy/supercut,
+MIT, a Claude Code skill, not yet tested here) has the tools; keep this skill's plan, checks and
+sound around it.
+
+- **A face across years.** About 35 to 45 talking-head clips of one person, eyes tracked on every
+  frame and pinned to one spot and size. Its timing, in frames: a held opener, then cuts of 6, 5, 4,
+  then 2 to 3 frames; a two-shot breath about 65% of the way in; a held last face that shrinks into a
+  thumbnail; no push-in on shots under 6 frames.
+- **A word on real signs or headlines.** The same word found on street signs (Apple Vision text
+  recognition on Wikimedia Commons photos) or each word of a sentence on a different real web page,
+  locked to one centre, baseline and cap height within 2 px.
+- **Circles in moving clips.** The same circle lock, tracked frame by frame through video.
+- **Motion match cuts.** The moving subject of each shot (a runner, a car) lands where the last one
+  was, at the same size and speed.
+- It also writes a Premiere or Resolve timeline of every cut, for an editor who wants to finish by
+  hand.
+
+Its rule matches ours: a picture the lock can't find is dropped, never shown off-centre.
+
 ## Learn more
 
 - `references/finding-pictures.md`: choosing the family and its order, searching open collections,

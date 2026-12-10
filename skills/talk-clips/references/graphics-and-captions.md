@@ -43,6 +43,12 @@ over the speaker on their real set is the one that gets a yes.
 - A UI card leaves fast: two frames of horizontal slices offset with a slight red and blue split, then
   it squashes to a bright line and goes (about 5 frames in all). A long break-up into pieces reads as
   awkward.
+- A cutaway on the key line, 1 to 2 s (Naomi Metzger's `/printcutaway`, github.com/naomimetzger/cookbook):
+  hard cut to the speaker as a black-and-white halftone cut-out on pale grid paper, stepping at 12
+  poses a second while the lips still follow; a blue pen ring draws on over 4 poses; up to 3 big words
+  land as said, the last one red; the only camera move a slow 3.5% push; one bounding box across every
+  pose so the head is never cropped; hard cut back. Build it from `cutout.md` and `halftone.py`; her
+  repo's licence lets you learn from it, not copy it into another tool.
 
 ## Pick graphics by what the speaker is doing
 
@@ -91,6 +97,9 @@ An archive insert over a talk must explain itself to a stranger in one glance.
   by share of width came out twice too big. Measured on one brand's channel: horizontal posts mostly
   had no burned-in captions; the captioned ones ran 30 to 35 px capitals on a 1080 frame, lines up to a
   third of the width, near the bottom. A 9:16 caption is about half the frame's width.
+- Another placement: two or three caption words in the empty space either side of the speaker's head,
+  at head height, instead of at the bottom (@dopemotionzone on Instagram). Only on a steady, centred
+  speaker with room on both sides.
 
 ## Keywords
 

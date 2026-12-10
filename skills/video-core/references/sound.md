@@ -196,6 +196,27 @@ start) lands on the frame. A sound from the maker's own product (a WebAudio clic
 read its oscillators and noise and rebuild it in numpy. Effect packs sent by DM come with no
 licence: don't use them.
 
+### How dense: two real sound maps
+
+A fast vlog edit carries far more effects than feels natural to write into a plan. @dmat.yt's
+breakdowns (Instagram, watched) list every one, each named by what it sits on:
+
+- A 32 s Lisbon travel edit, 21 effects, about one every 1.5 s: tram pass whoosh; clicks on flash
+  cuts; low whoosh; whoosh on the zoom; clicks; low hit; thump; rumbling; crunch; clicks; car pass;
+  car whoosh; click; bass hit; click; whoosh; whoosh; click; low hit; whoosh on the zoom out; a riser
+  into the end.
+- A 32 s "clicky" Vancouver vlog, 18 effects: riser and clicks; click; another click; mechanical ratchet;
+  another ratchet; ratchet on a tile wipe; shutter; camera shutter; a click on each cut (x2); shutter
+  click flicker; click; shutter click; mechanical ratchet; shutter on each cut (x2); whoosh
+  transition; click on each cut (x2); shutter click flicker; whoosh on the last cut.
+
+What to take from them: write the map as "sound on event" lines, one per cut, zoom or wipe; a thing
+moving through the frame gets its own pass sound (a tram, a car); clicks and shutters on flash cuts
+and flickers, ratchets on mechanical wipes; low hits and thumps carry the landings between the
+light sounds; one family of sounds per edit ("clicky" is a choice); a riser into the end and a
+whoosh on the last cut. Every one of these is in `sfxgen.py` or a CC0 pack; none needs a paid
+library.
+
 ## Sound effect prompt library
 
 Name (seconds, prompt influence): prompt. Influence 0.5 to 0.6 works; 0.5 s is the shortest.

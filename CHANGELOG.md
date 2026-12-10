@@ -23,3 +23,12 @@ All notable changes are listed here. Versions follow [Semantic Versioning](https
   one track, each card also a slide of a swipe post); `video-core` gains the card pack swipe move, a
   matched set of generated card art, two mixing gotchas (a doubled hit, a run of effects under the
   limiter) and single clips for a swipe post.
+- From a study of saved reels and repos: `video-core` moves gain the calendar hub, design-studio type
+  and image, a number ladder, stacked eye strips, one person in colour, grid lines over footage, a
+  breakdown reel and a list of effect names mapped to HyperFrames blocks; `sound.md` gains two real
+  sound-effect maps; `hooks.md` gains story-reel hooks; `directing.md` and `finish.md` gain what the
+  agent sees shows up in the film, where films break and a cue sheet for sound; `tools.md` gains
+  Supercut, Subtle, OpenScreen, sculta, Seedance 2.5 edits and free footage helpers. `match-cut`
+  points to Supercut for faces, words and motion; `talk-clips` gains phone footage in HDR (tested
+  with Apple's `avconvert`), a grid-paper cutaway and captions beside the head; `screen-demo` gains
+  OpenScreen.

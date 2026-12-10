@@ -30,6 +30,34 @@ in a niche.
 - **Challenge a common belief, in a few words.** "Lean at 45 and I eat carbs every day."
   (heyDominik, youtube.com/watch?v=Xqy9L-88wcw)
 
+### Story reels: founders, companies, the news
+
+From the founder and news reels that do well on Instagram, and the makers' own write-up of one
+(Saksham Gaur, Metro Media House, on X: a 94 s reel they say got 140K likes):
+
+- **Ride a picture people already saw this week.** Open on the photo or clip that is everywhere
+  right now and give a new way to see it. "People already had an eye for the photo, so we gave them
+  a new way to see it." (Metro Media House)
+- **Flip the hero.** Tell a story the audience knows with a different hero: "everyone thinks Thiel
+  is the Godfather, but the guy holding the cards is the real Tony Soprano." (Metro Media House)
+- **One backstory with a hard number.** "PayPal was losing $12M a month to fraud and Visa was close
+  to pulling the plug." (Metro Media House)
+- **Cold open on their own words, then pick them up.** The subject introduces themselves in a real
+  clip, and the narrator carries on from their last words: "My parents sent me to the United States
+  when I was 9 years old." / "That 9-year-old grew up and led NVIDIA for 33 years." (@emrgnow.ai,
+  81K likes)
+- **Open and close on the same number, or the same picture.** "$600 billion. That's what Silicon
+  Valley will burn this year..." comes back as the last line (@monkeymotionss); the last line of the
+  Metro Media reel goes back to the photo it opened on.
+- **A turn at the middle.** "But here is what really happened." (@monkeymotionss)
+- **Give each person a job.** Frame the cast as a heist crew, "everybody in the crew has a role",
+  one job per person: the voice, the face, the money. (@propaganda_university)
+- **End on a question with a one-word answer.** "He is still the CEO of NVIDIA. Should he be?" and the same
+  question as the caption (@philippcreates, 124K likes, the most liked of four reels on the same
+  story). It asks for comments without a "comment X to get it" gate.
+
+Only true facts, each with a source (`SKILL.md`, rule 2): these reels often state rumours as fact.
+
 ## The first frame
 
 - One subject and one short line of text. A cluttered first frame reads as nothing and gets swiped.

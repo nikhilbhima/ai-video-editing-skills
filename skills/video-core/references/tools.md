@@ -145,6 +145,10 @@ product itself (`generated-footage.md`).
 - Image to video: Kling 3.0 (about $0.11 to $0.17 a second at 1080p), Veo 3.1 (about $0.40 a second
   on fal; Lite on Vertex from about $0.08), Seedance. First and last frame clips pin both ends of an
   action (`generated-footage.md`).
+- Change a clip you already have: Seedance 2.5 on Higgsfield (MCP) has an edit mode (re-prompt an
+  existing clip: swap the background or the person, billed by the clip's length) and an extend mode,
+  4 to 30 s, 480p to 4K, with a cheap 480p draft flag. A 5 s 720p vertical clip without sound was
+  quoted at 35 credits (December 2026, quote only, nothing generated).
 - Every video model redraws text each frame, so signage and logos garble: put text on top in the
   picture engine.
 
@@ -193,6 +197,19 @@ How to read them: `finish.md`.
 | Simple Icons | Other apps' glyphs for "works with" shots; pin a version | CC0 (marks stay their owners') |
 | Lottie (`@remotion/lottie`) | A designer's After Effects animation the maker supplies | MIT |
 | Excalidraw | A hand-drawn storyboard for the plan | MIT |
+| Supercut (0xpratzyy/supercut) | Match cuts our match-cut skill doesn't make: one face eye-locked across years, a word on real signs or headlines, tracked circles in moving clips, motion match cuts; exports a Premiere/Resolve timeline | MIT |
+| Subtle (0xpratzyy/subtle) | Local animated captions in 26 styles and beat-synced lyric videos | MIT |
+| promo-teaser (designeraashish/skills) | A five-act teaser from clips and a few words, with a cue sheet for sound (`finish.md`) and a dot-matrix counter | MIT |
+| huashu-motion (alchaincyf/huashu-motion) | Launch films with a review page where you click a frame to leave a note, and a score written as notes | MIT |
+| make-the-film (JamesDimachkie/make-the-film) | A 57-line skill: the agent writes its own renderer and score on one clock; its tests are in `directing.md` | Apache-2.0 |
+| Brag (latent-spaces/brag) | A one-command launch video of a project you just built, on HyperFrames | MIT |
+| claude-animated-shorts (mromidev) | Vertical story shorts in a three.js world, sound made in code, a ducked mix | MIT |
+| ffmpeg-skill (kajisho5/ffmpeg-skill) | 41 local FFmpeg edits (cut, captions, reframe, loudness) with a review page | MIT |
+
+Each is another person's whole method: read it for ideas and timings, run it when its job is
+exactly the ask, and keep our plan, checks and sound. Naomi Metzger's cookbook
+(naomimetzger/cookbook, talking-head recipes) has its own licence: free on your own videos, never
+copied into another tool, so learn from it and write your own code. OpenMontage is AGPL: ideas only.
 
 Remotion extras (same exact version as `remotion`): `@remotion/motion-blur`, `@remotion/noise`,
 `@remotion/layout-utils`, `@remotion/transitions` (only `slide`, `wipe`, `iris`, `fade`,
@@ -205,7 +222,13 @@ the CC0 sounds, `licenses.md`).
   `museum.py` (CC0 and public-domain pictures): `research.md`.
 - `sources.md`: footage, image, music and sound-effect sources with their licences, Clipstral and
   the archive APIs.
-- rea-video (Apache-2.0): a shot-by-shot breakdown of a reference.
+- rea-video (Apache-2.0): a shot-by-shot breakdown of a reference. dissect (0xpratzyy/dissect, MIT)
+  does the same as a Claude Code skill.
+- Footage helpers, all free and local: PySceneDetect (BSD-3-Clause) splits long footage at its shot
+  changes; auto-editor (Unlicense) cuts silence and exports an editor's timeline; WhisperX
+  (BSD-2-Clause) word timings; DeepFilterNet (MIT or Apache-2.0) cleans noise off a voice; RIFE
+  (MIT) makes in-between frames for slow motion. Not for paid films: ProPainter and CodeFormer
+  (non-commercial licence), Ultralytics YOLO (AGPL).
 - [Monid](https://app.monid.ai): data APIs on one key, for what plain fetching cannot reach.
   Reddit, TikTok and YouTube are free (search, posts, comments, channel videos, YouTube
   transcripts; a shared daily limit): use them to see what works in a niche (`research.md`).

@@ -98,6 +98,13 @@ blender-skills (github.com/EL4CTEO/blender-skills, MIT) adds Blender workflow sk
 Blender plugin (github.com/scenario-labs/blender-plugin, GPL-3.0) puts generated images, video, 3D and
 materials in the viewport; its generations spend Scenario credits.
 
+Without Blender at all: sculta (github.com/wrong-nebula/sculta, formerly Forma, npm `forma-3d`,
+GPL-3.0) models hard-surface objects from a script by command line or MCP and exports a GLB for
+three.js (`npx -y forma-3d eval --strict --out part.glb part.forma`). It skips the Blender install
+for a simple object (a part, a device, a token). GPL: run the tool, never copy its code into a film.
+Not tested here yet. For a quick model from a picture, Meshy (meshy.ai) makes GLB files from text or
+an image; its free plan's models are CC BY 4.0 (credit Meshy), paid plans are private.
+
 ## Commands
 
 ```bash
