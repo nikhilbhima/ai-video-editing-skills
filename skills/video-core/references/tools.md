@@ -109,7 +109,8 @@ Generate 2 to 4 takes, measure them, let the user pick by ear (`sound.md`).
 
 | Tool | Cost | Commercial | Notes |
 |---|---|---|---|
-| Kokoro-82M (`tts.py kokoro`) | Free, local | Apache-2.0 (some non-English voices need credit) | About 330 MB; near real time on an M1 CPU |
+| Breeze TTS 2 (`tts.py breeze`, mlx-community/Breeze-TTS-2-mlx-8bit) | Free, local, Apple silicon only | No: research and non-commercial | The best free voice: #16 for speech on Artificial Analysis (Elo 1230, December 2026) against Kokoro's 1059. Any voice described in words; English and Chinese. About 4.6 GB, 5 GB of memory; two short lines in 34 s including the model load on an M5 Air |
+| Kokoro-82M (`tts.py kokoro`) | Free, local, any machine | Apache-2.0 (some non-English voices need credit) | About 330 MB; near real time on an M1 CPU |
 | Chatterbox (resemble-ai/chatterbox) | Free, local | MIT code and weights | Inaudible watermark on every file; archived; clone only with the owner's consent |
 | Mistral Voxtral TTS (`tts.py mistral`, `voxtral-mini-tts-3-0`) | About $0.013 per 1,000 characters | Output is the customer's | Preset voices in many languages; IPA phoneme hints for brand names; list presets with `tts.py mistral voices` and never use another user's clone |
 | ElevenLabs TTS (`tts.py elevenlabs`) | About $0.08 per 1,000 characters (Turbo about half) | Paid plans; the free plan needs credit | Pronunciation dictionaries for names |
@@ -238,7 +239,7 @@ the CC0 sounds, `licenses.md`).
 
 ## Cost of a typical film
 
-- Free path: $0 (a library track the user picks, Kokoro voice, whisper.cpp timings, synthesized and
+- Free path: $0 (a library track the user picks, Breeze or Kokoro voice, whisper.cpp timings, synthesized and
   CC0 effects, Apple tools on a Mac).
 - Typical paid path: 4 music takes, 15 effects and a few voice lines come to well under $2 in API
   usage.

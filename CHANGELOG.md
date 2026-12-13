@@ -4,6 +4,9 @@ All notable changes are listed here. Versions follow [Semantic Versioning](https
 
 ## Unreleased
 
+- `tts.py breeze`: Breeze TTS 2, the best free voice, on Apple silicon Macs. The voice column
+  describes the voice in words; one model load serves every take in a run. Kokoro stays the free
+  voice on other machines. The doctor reports both.
 - First public version: `video-core`, `video-references` and six styles (`talk-clips`,
   `paper-collage`, `product-film`, `match-cut`, `screen-demo`, `event-recap`).
 - Example films for `product-film`, `match-cut`, `screen-demo` and a one-take 3D world, with the numbers behind each.

@@ -99,7 +99,8 @@ Free by default, paid only if you say so.
   Styles marked `ffmpeg` or `python` need no Remotion licence.
 - **Sound:** music, effects and voice from ElevenLabs, Mistral, Google or Fish Audio if you have a
   key; otherwise free tracks, CC0 effects (a set from [Kenney](https://kenney.nl) is included),
-  effects made in code, and Kokoro, a free voice that runs on your laptop.
+  effects made in code, and a free voice that runs on your computer (Breeze on an Apple silicon Mac,
+  where you describe the voice in words; Kokoro anywhere else).
 - **Generated pictures and clips (optional, paid):** [fal](https://fal.ai) or [treg](https://treg.to)
   for most image and video models on one key (Nano Banana, GPT Image, FLUX, Kling, Veo, Seedance)
   and Topaz upscaling, or FLUX free on a Mac with 16 GB. The agent shows the cost and asks first, and never generates UI,

@@ -26,8 +26,8 @@ secrets, always exits 0.
 Reports: OS and version, chip (and Rosetta), CPU, cores, RAM, free disk, GPU;
 versions of node, npm, python3, ffmpeg (and libass for subtitles), ffprobe,
 blender, yt-dlp, whisper-cli, uv, vhs, git, swiftc (Mac); whether numpy and
-Pillow import; Remotion or HyperFrames in this folder; whisper models and
-Kokoro files found;
+Pillow import; Remotion or HyperFrames in this folder; whisper models; the
+free voices (Breeze on Apple silicon, Kokoro anywhere);
 which API keys are set (names only); whether Remotion and HyperFrames can run;
 the 3D level this machine can take (none, eevee-draft, eevee, cycles); a render
 concurrency; and what is missing, with the install command for this OS.
@@ -154,6 +154,12 @@ if (tools.python3) {
   kokoroImport = Boolean(out && /^ok/m.test(out) && !/Error|Traceback/.test(out));
 }
 const kokoro = kokoroFiles && kokoroImport;
+// Breeze TTS 2 through mlx-audio: the better free voice, Apple silicon only
+const breezeOk = plat === "darwin" && Boolean(sys.appleSilicon);
+const onPath = (bin) => (process.env.PATH || "").split(path.delimiter).map((d) => path.join(d, bin)).find((f) => fs.existsSync(f));
+const breezeBin = onPath("mlx_audio.tts.generate") || [path.join(os.homedir(), ".local", "bin", "mlx_audio.tts.generate")].find((f) => fs.existsSync(f)) || null;
+const hfHub = process.env.HF_HUB_CACHE || path.join(process.env.HF_HOME || path.join(os.homedir(), ".cache", "huggingface"), "hub");
+const breezeModel = fs.existsSync(path.join(hfHub, "models--mlx-community--Breeze-TTS-2-mlx-8bit", "snapshots"));
 
 // ---------- keys (names only)
 const keyNames = ["ELEVENLABS_API_KEY", "MISTRAL_API_KEY", "GEMINI_API_KEY", "FAL_KEY", "OPENAI_API_KEY"];
@@ -209,6 +215,7 @@ const installs = {
   "yt-dlp": { brew: "brew install yt-dlp", winget: "winget install yt-dlp.yt-dlp", apt: "pipx install yt-dlp" },
   "whisper-cli": { brew: "brew install whisper-cpp", winget: "build from https://github.com/ggml-org/whisper.cpp", apt: "build from https://github.com/ggml-org/whisper.cpp" },
   blender: { brew: "brew install --cask blender", winget: "winget install BlenderFoundation.Blender", apt: "sudo snap install blender --classic" },
+  "mlx-audio": { brew: "uv tool install --python 3.12 mlx-audio" },
   uv: { brew: "brew install uv", winget: "winget install astral-sh.uv", apt: "curl -LsSf https://astral.sh/uv/install.sh | sh" },
   vhs: { brew: "brew install vhs", winget: "winget install charmbracelet.vhs", apt: "see https://github.com/charmbracelet/vhs#installation" },
   "ffmpeg with libass": { brew: "brew install ffmpeg-full, then for a film session: export PATH=\"$(brew --prefix ffmpeg-full)/bin:$PATH\" (it is keg-only)", winget: "winget install Gyan.FFmpeg (the full build includes libass)", apt: "sudo apt install ffmpeg (Debian and Ubuntu builds include libass)" },
@@ -226,12 +233,13 @@ const opt = (name, why, size) => optional.push({ name, why, size, cmd: installs[
 if (!tools["yt-dlp"]) opt("yt-dlp", "only to study reference films", "~20 MB");
 if (!tools["whisper-cli"]) opt("whisper-cli", "free word timings (plus a ~150 MB model)", "~10 MB");
 if (!tools.blender && tier !== "none") opt("blender", "only for photoreal 3D shots", "~400 MB-1 GB");
-if (!tools.uv) opt("uv", "clean Python environments (OpenCV tools, the free voice Kokoro)", "~30 MB");
+if (!tools.uv) opt("uv", "clean Python environments (OpenCV tools, the free voices)", "~30 MB");
+if (breezeOk && !breezeBin) opt("mlx-audio", "Breeze, the best free voice on a Mac, plus a 4.6 GB model on first use", "~0.5 GB");
 if (!tools.vhs) opt("vhs", "only to record a scripted terminal demo", "~30 MB");
 if (tools.ffmpeg && !ffmpegSubtitles) opt("ffmpeg with libass", ffmpegFullKeg ? `only to burn styled captions; installed at ${ffmpegFullKeg} but not first on PATH` : "only to burn styled captions with ffmpeg (the subtitles filter)", "large: ffmpeg-full pulls in about 47 libraries");
 if (plat === "darwin" && !tools.swiftc) opt("Xcode command line tools", "the free Apple tools: person cut-out, faces, closed eyes, Voice Isolation, super resolution", "1 to 3 GB");
 
-const report = { system: sys, tools, ffmpegSubtitles, ffmpegFullKeg, engines, python: pyMods, whisperModels, whisperEnv, kokoro: { ready: kokoro, files: kokoroFiles, importsInPython3: kokoroImport, dir: kokoroDir }, keys, fit, missing, optional };
+const report = { system: sys, tools, ffmpegSubtitles, ffmpegFullKeg, engines, python: pyMods, whisperModels, whisperEnv, breeze: { supported: breezeOk, mlxAudio: breezeBin, modelDownloaded: breezeModel }, kokoro: { ready: kokoro, files: kokoroFiles, importsInPython3: kokoroImport, dir: kokoroDir }, keys, fit, missing, optional };
 
 if (asJson) {
   console.log(JSON.stringify(report, null, 1));
@@ -251,6 +259,11 @@ console.log(`ffmpeg subtitles (libass): ${yes(ffmpegSubtitles)}${!ffmpegSubtitle
 console.log(`In this folder: Remotion ${engines.remotion || "not installed"}, HyperFrames ${engines.hyperframes || "not installed"} (both install per film)`);
 if (plat === "darwin") console.log(`Apple built-ins (Vision cut-outs, faces, Voice Isolation): ${tools.swiftc ? "ready, Swift " + tools.swiftc : "need the Xcode command line tools"}${sys.osVersion && cmpVer(sys.osVersion, "26.0") >= 0 && sys.appleSilicon ? "; video super resolution: macOS 26+, check with upscale.swift --check" : ""}`);
 if (tools.python3) console.log(`Python libs: numpy ${pyMods.numpy || "missing"}, Pillow ${pyMods.Pillow || "missing"}`);
+console.log(
+  breezeOk
+    ? `Free voice (Breeze, Mac): mlx-audio ${yes(breezeBin)}, model downloaded ${yes(breezeModel)}${breezeModel ? "" : " (about 4.6 GB, fetched on the first tts.py breeze run)"}`
+    : "Free voice (Breeze): needs an Apple silicon Mac; Kokoro below is the free voice here"
+);
 console.log(
   `Free voice (Kokoro): model files in ${kokoroDir} ${yes(kokoroFiles)}, kokoro_onnx imports in ${py} ${yes(kokoroImport)}` +
     (kokoroFiles && !kokoroImport ? ` (it may live in a venv: run tts.py with that venv's python)` : "")

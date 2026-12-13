@@ -147,7 +147,8 @@ close_a|<voice id>|Now on <product>.
 ```
 
 ```bash
-python3 $CORE/scripts/tts.py kokoro refs/lines.txt audio/voice --model-dir ~/.cache/kokoro   # free, local
+python3 $CORE/scripts/tts.py breeze refs/lines.txt audio/voice                              # free, local, Apple silicon
+python3 $CORE/scripts/tts.py kokoro refs/lines.txt audio/voice --model-dir ~/.cache/kokoro   # free, local, any machine
 python3 $CORE/scripts/tts.py mistral voices --lang en                                        # list presets
 python3 $CORE/scripts/tts.py mistral refs/lines.txt audio/voice --hints refs/hints.json
 python3 $CORE/scripts/tts.py elevenlabs refs/lines.txt audio/voice

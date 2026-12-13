@@ -128,7 +128,8 @@ ones need macOS.
 - `keyfind.py`: key, low-end share and brightness of a track or a stretch of it.
 - `recut.py`: re-cut a music take so its drop and hits land where the story needs them.
 - `music.py`: music takes from an ElevenLabs composition plan, validated before any request.
-- `tts.py`: voice takes from Kokoro (free, local), Mistral or ElevenLabs.
+- `tts.py`: voice takes from Breeze (free, local, Apple silicon, any voice described in words), Kokoro
+  (free, local, any machine), Mistral or ElevenLabs.
 - `takes.py`: measure voice takes (length, pitch, spread, pauses) to pick the best.
 - `words.py`: word timings from whisper.cpp (free), Mistral Voxtral or ElevenLabs.
 - `voicedata.py`: onset, per-frame level and words of each take, as one JSON for the picture.

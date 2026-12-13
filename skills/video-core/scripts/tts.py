@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Voiceover takes from a lines file, with one of three providers.
+"""Voiceover takes from a lines file, with one of four providers.
 
   elevenlabs  paid, best quality. Key: ELEVENLABS_API_KEY. Free plans are
               non-commercial and need attribution: use a paid plan for a
@@ -7,7 +7,13 @@
   mistral     paid, cheap, 35+ languages, phoneme hints for brand names.
               Key: MISTRAL_API_KEY. Voice = a PRESET slug such as
               gb_jane_neutral or voice_1788 (list them with `voices`).
-  kokoro      free, local, Apache-2.0 model (kokoro-onnx). Needs
+  breeze      free, local, Apple silicon only: Breeze TTS 2 on MLX, the best
+              free voice. Voice = the voice described in words, e.g. "A warm
+              female narrator in her thirties, calm and clear". English (and
+              Chinese) only. Needs `uv tool install --python 3.12 mlx-audio`;
+              the model (about 4.6 GB) downloads on the first run. Research and
+              non-commercial licence: see references/licenses.md.
+  kokoro      free, local, any machine, Apache-2.0 model (kokoro-onnx). Needs
               `pip install kokoro-onnx` and two model files (~330 MB) in
               --model-dir or $KOKORO_DIR. Voice = af_heart, am_michael, bf_emma ...
 
@@ -25,6 +31,7 @@ Usage:
   python3 tts.py kokoro voices --model-dir ~/.cache/kokoro
   python3 tts.py mistral lines.txt audio/voice [--hints hints.json]
   python3 tts.py elevenlabs lines.txt audio/voice [--model eleven_v4]
+  python3 tts.py breeze lines.txt audio/voice
   python3 tts.py kokoro lines.txt audio/voice --model-dir ~/.cache/kokoro
 
 hints.json (mistral only) maps a word to its phonemes, e.g.
@@ -33,7 +40,7 @@ For ElevenLabs, spell a hard name the way it sounds in the text instead.
 
 Every take is written as <name>.wav, 48 kHz mono 16-bit.
 Keys are read from the environment and never printed.
-Needs: python3, ffmpeg (and kokoro-onnx + numpy for kokoro).
+Needs: python3, ffmpeg (mlx-audio for breeze, kokoro-onnx + numpy for kokoro).
 """
 import argparse
 import base64
@@ -209,6 +216,62 @@ def mi_speak(text, voice, out, model, hints):
     to_wav48(base64.b64decode(res["audio_data"]), ".wav", out)
 
 
+# ---------- Breeze TTS 2 (local, free, Apple silicon)
+
+BREEZE_MODEL = "mlx-community/Breeze-TTS-2-mlx-8bit"
+BREEZE_CFG = 4  # how closely the voice follows its description
+
+# Runs inside mlx-audio's own Python, so the 4.6 GB model loads once for every take.
+BREEZE_WORKER = r"""
+import json, sys
+from mlx_audio.tts.generate import generate_audio
+from mlx_audio.tts.utils import load_model
+job = json.load(sys.stdin)
+model = load_model(model_path=job["model"])
+for t in job["takes"]:
+    try:
+        generate_audio(text=t["text"], model=model, instruct=t["voice"], cfg_scale=job["cfg"],
+                       output_path=job["dir"], file_prefix=t["name"], audio_format="wav",
+                       join_audio=True, verbose=False)
+    except Exception as e:
+        print(f"FAILED {t['name']}: {e}", file=sys.stderr, flush=True)
+"""
+
+
+def breeze_python():
+    p = os.environ.get("MLX_AUDIO_PYTHON")
+    if p:
+        return p
+    import platform
+    import shutil
+    if sys.platform != "darwin" or platform.machine() != "arm64":
+        sys.exit("Breeze runs on Apple silicon Macs only. Use mistral or elevenlabs on this machine.")
+    exe = shutil.which("mlx_audio.tts.generate") or os.path.expanduser("~/.local/bin/mlx_audio.tts.generate")
+    if os.path.exists(exe):
+        first = open(exe, "rb").readline().decode(errors="replace")
+        if first.startswith("#!") and os.path.exists(first[2:].split()[0]):
+            return first[2:].split()[0]
+    sys.exit("mlx-audio is not installed. Ask the user first (about 0.5 GB, plus a 4.6 GB model on the "
+             "first run), then: uv tool install --python 3.12 mlx-audio")
+
+
+def breeze_takes(todo):
+    """todo = [(name, voice, text, out)]. Returns the names that were made."""
+    py = breeze_python()
+    made = []
+    with tempfile.TemporaryDirectory() as d:
+        job = {"model": BREEZE_MODEL, "cfg": BREEZE_CFG, "dir": d,
+               "takes": [{"name": n, "voice": v, "text": t} for n, v, t, _ in todo]}
+        # stdout carries only progress chatter; errors and the first-run download show on stderr
+        subprocess.run([py, "-c", BREEZE_WORKER], input=json.dumps(job), text=True, stdout=subprocess.DEVNULL)
+        for name, _, _, out in todo:
+            src = os.path.join(d, name + ".wav")
+            if os.path.exists(src):
+                to_wav48(open(src, "rb").read(), ".wav", out)
+                made.append(name)
+    return made
+
+
 # ---------- Kokoro (local, free)
 
 KOKORO_FILES = ("kokoro-v1.0.onnx", "voices-v1.0.bin")
@@ -286,9 +349,9 @@ def read_lines(path):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Voiceover takes from a lines file (elevenlabs, mistral or kokoro).",
+    ap = argparse.ArgumentParser(description="Voiceover takes from a lines file (elevenlabs, mistral, breeze or kokoro).",
                                  epilog="Run with -h and read the top of this file for the lines format.")
-    ap.add_argument("provider", choices=["elevenlabs", "mistral", "kokoro"])
+    ap.add_argument("provider", choices=["elevenlabs", "mistral", "breeze", "kokoro"])
     ap.add_argument("lines", help="lines file, or the word 'voices' to list voices")
     ap.add_argument("outdir", nargs="?")
     ap.add_argument("--model", help="model id (default: elevenlabs eleven_v4, mistral voxtral-mini-tts-3-0)")
@@ -301,6 +364,7 @@ def main():
 
     if a.lines == "voices":
         {"elevenlabs": lambda: el_voices(a.all), "mistral": lambda: mi_voices(a.lang),
+         "breeze": lambda: print("Breeze has no voice list: describe the voice in words in the voice column."),
          "kokoro": lambda: ko_voices(a.model_dir)}[a.provider]()
         return
     if not a.outdir:
@@ -310,10 +374,14 @@ def main():
     hints = json.load(open(a.hints, encoding="utf-8")) if a.hints else None
     eng = kokoro_engine(a.model_dir) if a.provider == "kokoro" else None
     made = skipped = failed = 0
+    todo = []
     for name, voice, text in rows:
         out = os.path.join(a.outdir, name + ".wav")
-        if os.path.exists(out):
+        if os.path.exists(out) or any(n == name for n, *_ in todo):
             skipped += 1
+            continue
+        if a.provider == "breeze":
+            todo.append((name, voice, text, out))
             continue
         try:
             if a.provider == "elevenlabs":
@@ -329,7 +397,16 @@ def main():
             print(f"REFUSED {name}: HTTP {e.code} {e.read()[:240].decode(errors='replace')}")
             if e.code == 403:
                 print("  a 403 is often a content guardrail: shorten the line or split it into clauses")
-    print(f"{made} made, {skipped} already there, {failed} refused -> {a.outdir}")
+    if todo:
+        done = breeze_takes(todo)
+        for name, *_ in todo:
+            if name in done:
+                made += 1
+                print("made", name)
+            else:
+                failed += 1
+                print("FAILED", name)
+    print(f"{made} made, {skipped} already there, {failed} refused or failed -> {a.outdir}")
 
 
 if __name__ == "__main__":

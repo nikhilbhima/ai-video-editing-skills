@@ -47,7 +47,8 @@ this film. `tts.py kokoro` may copy espeak's data (about 19 MB) to the temp fold
 - A scripted terminal demo: VHS (charmbracelet/vhs, MIT) records a `.tape` script of typed
   commands to video, the same every run.
 - Reference films: yt-dlp.
-- Free voice: Kokoro (kokoro-onnx, about 330 MB of model files).
+- Free voice: Breeze TTS 2 through mlx-audio on an Apple silicon Mac (about 0.5 GB plus a 4.6 GB
+  model; research and non-commercial licence); Kokoro anywhere else (kokoro-onnx, about 330 MB).
 - Free word timings: whisper.cpp plus one model (base.en is about 150 MB).
 - The Apple tools (`cutout.swift`, `objcut.swift`, `faces.swift`, `eyes.swift`, `isolate.swift`,
   `upscale.swift`): macOS with the Xcode command line tools (`xcode-select --install`). Video super
@@ -107,10 +108,15 @@ mkdir -p ~/.cache/whisper && curl -L -o ~/.cache/whisper/ggml-base.en.bin \
   https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin
 ```
 
+Breeze (ask first, Apple silicon only, about 5 GB in all): `uv tool install --python 3.12 mlx-audio`.
+The model `mlx-community/Breeze-TTS-2-mlx-8bit` downloads into `~/.cache/huggingface/hub` on the
+first `tts.py breeze` run; record both in the installs list (remove with `uv tool uninstall
+mlx-audio` and by deleting the model's folder in that cache).
+
 Kokoro (ask first, about 330 MB): `pip install kokoro-onnx soundfile` in the film's venv, then
 download `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the kokoro-onnx GitHub releases into
 `~/.cache/kokoro` (or any folder passed to `tts.py --model-dir`). The doctor reports whether the
-whisper model and the Kokoro files are found.
+whisper model, mlx-audio, the Breeze model and the Kokoro files are found.
 
 ## API keys
 

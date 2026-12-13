@@ -70,6 +70,9 @@ read the provider's terms themselves. Say the relevant line in the plan, once, p
   person's consent.
 - **Chatterbox**: MIT code and weights, so commercial use is fine; every output carries an inaudible
   watermark. Clone a voice only with that person's consent.
+- **Breeze TTS 2**: BreezeBlue research and non-commercial licence (its Hugging Face card, checked
+  December 2026). Fine for drafts, tests and personal films; for a paid or commercial film, get
+  BreezeBlue's permission or re-voice the final lines with Kokoro, Mistral or ElevenLabs.
 - **Kokoro**: Apache-2.0; some non-English voices are CC BY (credit them).
 - **macOS `say`**: personal, non-commercial only. Never in a published film.
 - **Piper's common English voices**: research-only training data. Don't ship.

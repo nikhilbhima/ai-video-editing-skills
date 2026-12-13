@@ -133,7 +133,7 @@ python3 $CORE/scripts/onsets.py audio/music/A1.mp3 6 10 8
 python3 $CORE/scripts/recut.py audio/music/A1.mp3 audio/music/pieces.json audio/music/score.wav
 
 # voice
-python3 $CORE/scripts/tts.py kokoro refs/lines.txt audio/voice --model-dir ~/.cache/kokoro
+python3 $CORE/scripts/tts.py breeze refs/lines.txt audio/voice      # Apple silicon; kokoro elsewhere
 python3 $CORE/scripts/takes.py audio/voice
 python3 $CORE/scripts/words.py audio/voice/hook.wav
 python3 $CORE/scripts/voicedata.py audio/voice/*.wav --fps 30 --out src/data/voice.json
