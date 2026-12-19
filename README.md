@@ -1,5 +1,8 @@
 # AI Video Editing Skills
 
+> **This repo has moved.** The new version is one skill file that works with any AI agent:
+> **[nikhilbhima/ai-video-editor](https://github.com/nikhilbhima/ai-video-editor)**. This one stays here, read-only.
+
 <a href="examples/README.md"><img src="examples/reel.webp" width="100%" alt="Moments from six films made with these skills: a product launch, a UI story, a hype trailer, a match cut, a 3D world and a starter pack"></a>
 
 Every film above was made by an AI agent following these skills. [Watch them all](examples/README.md).
